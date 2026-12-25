@@ -24,7 +24,7 @@
     --shadow:0 24px 60px -24px rgba(0,74,173,.55);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;overflow-x:clip}
+  html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Archivo",system-ui,sans-serif; font-size:17px; line-height:1.6;
@@ -91,7 +91,8 @@
   }
 
   /* ---------- hero: a janela que abre no scroll ---------- */
-  #hero{position:relative;min-height:100dvh;display:flex;align-items:center;padding:104px 0 48px;overflow:hidden}
+  #hero{position:relative;height:235vh;height:235svh}
+  .hero-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:96px 0 36px;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:minmax(300px,.9fr) 1.35fr;gap:clamp(24px,4vw,56px);align-items:center;width:100%}
   .hero-kicker{color:var(--accent);font-weight:600}
   .hero-copy h1{font-size:clamp(2.5rem,4.7vw,4rem);font-weight:800;margin:.7rem 0 1rem}
@@ -159,10 +160,13 @@
     opacity:0;white-space:nowrap;box-shadow:0 14px 34px -10px rgba(0,74,173,.75);font-size:.95rem;
   }
   @media (max-width:900px){
-    #hero{padding-top:92px;align-items:start}
-    .hero-grid{grid-template-columns:1fr}
-    .glass{aspect-ratio:4/3.4}
-    .hero-copy h1{font-size:clamp(2.3rem,10vw,3.2rem)}
+    .hero-sticky{padding:78px 0 16px;align-items:center}
+    .hero-grid{grid-template-columns:1fr;gap:16px}
+    .glass{aspect-ratio:16/9.5}
+    .hero-copy h1{font-size:clamp(2rem,9vw,2.7rem);margin:.45rem 0 .6rem}
+    .hero-copy .lead{font-size:1rem}
+    .hero-actions{margin-top:1rem}
+    .hero-note{margin-top:.7rem;font-size:.88rem}
   }
 
   /* ---------- marquee ---------- */
@@ -181,8 +185,8 @@
   .kicker{color:var(--accent);font-weight:600}
 
   /* ---------- showcase pinado: scroll animation ---------- */
-  .showcase{position:relative;overflow:clip;padding:0;background:radial-gradient(900px 520px at 78% 42%,rgba(0,74,173,.34),transparent 62%),linear-gradient(180deg,#000,#03122a 55%,#000)}
-  .showcase-pin{min-height:100dvh;display:flex;align-items:center;padding:92px 0 32px;position:relative}
+  .showcase{position:relative;padding:0;height:340vh;height:340svh;background:radial-gradient(900px 520px at 78% 42%,rgba(0,74,173,.34),transparent 62%),linear-gradient(180deg,#000,#03122a 55%,#000)}
+  .showcase-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:84px 0 24px;overflow:hidden}
   .show-glow{position:absolute;inset:8% -12% auto auto;width:min(760px,90vw);aspect-ratio:1;border-radius:50%;
     background:radial-gradient(circle,rgba(47,127,208,.42),rgba(0,74,173,.12) 45%,transparent 68%);opacity:.25;pointer-events:none}
   .show-grid{display:grid;grid-template-columns:minmax(300px,.88fr) 1.12fr;gap:clamp(26px,4.5vw,64px);align-items:center;width:100%;position:relative;z-index:2}
@@ -237,17 +241,18 @@
     padding:.5rem .95rem;border-radius:999px;font-weight:700;font-size:.9rem;white-space:nowrap;backdrop-filter:blur(6px)}
   .chip-a{left:18px;bottom:42px}.chip-b{right:18px;bottom:42px;background:var(--brand)}
   @media (max-width:900px){
-    .showcase-pin{padding:80px 0 18px;align-items:start}
+    .showcase{height:320vh;height:320svh}
+    .showcase-pin{padding:72px 0 12px;align-items:center}
     .show-grid{grid-template-columns:1fr;gap:12px}
     .show-title{font-size:clamp(1.95rem,9vw,2.6rem);margin:.35rem 0 .55rem}
-    .show-panels{min-height:106px}
+    .show-panels{min-height:124px}
     .show-panel h3{font-size:1.28rem;margin:.3rem 0 .35rem}
     .show-panel p{font-size:.95rem;line-height:1.45}
     .show-progress{margin-top:.65rem}
     .show-pct{font-size:1.45rem}
     .show-cta{margin-top:.1rem;padding:.65rem 1.2rem}
     .show-hint{display:none}
-    .show-window{width:min(100%,430px);margin:0 auto}
+    .show-window{width:min(100%,330px);margin:0 auto}
     .show-glass{aspect-ratio:4/3.15}
     .show-slats{top:66px}
     .show-motor{height:54px;left:10px;right:10px;top:9px}
@@ -433,8 +438,10 @@
   .foot a{text-decoration:none;font-weight:600;padding:.4rem 0;display:inline-block}
   .foot a:hover{color:var(--accent)}
 
-  .reveal{opacity:0}
-  .no-js .reveal,.reduced .reveal{opacity:1}
+  html.js-anim .reveal{opacity:0;transform:translateY(44px);clip-path:inset(0 0 100% 0);
+    transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1),clip-path .9s cubic-bezier(.22,1,.36,1)}
+  html.js-anim .reveal.in{opacity:1;transform:none;clip-path:inset(0 0 0% 0)}
+  .reduced .reveal{opacity:1}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .marquee-track,.hero-badge .arrow{animation:none}
@@ -447,7 +454,7 @@
 <div id="cord" aria-hidden="true"><div class="track"></div><div class="handle" id="cordHandle"></div></div>
 
 <nav>
-  <a class="brand" href="#topo" aria-label="Perfil PVC Esquadrias — início">
+  <a class="brand" href="#hero" aria-label="Perfil PVC Esquadrias — início">
     <span class="mark" aria-hidden="true"><span><i></i><i></i><i></i></span></span>
     <span><span class="name">Perfil PVC</span><small>Esquadrias · Motores</small></span>
   </a>
@@ -463,6 +470,7 @@
 
 <!-- ============ HERO ============ -->
 <header id="hero">
+  <div class="hero-sticky">
   <div class="wrap hero-grid" id="topo">
     <div class="hero-copy">
       <p class="mono hero-kicker">Manutenção de esquadrias · Motores de persianas</p>
@@ -520,6 +528,7 @@
         <div class="hero-open-msg" id="heroOpenMsg">É assim que tem que ser. ☀️</div>
       </div>
     </div>
+  </div>
   </div>
 </header>
 
@@ -974,8 +983,6 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1101,151 +1108,171 @@
     }
   });
 
-  /* ---------- animações de scroll ---------- */
-  var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+  /* ---------- animações de scroll (JavaScript puro, sem CDN) ----------
+     A persiana abre rolando para baixo e fecha rolando para cima:
+     seções altas com cena sticky + progresso calculado da posição
+     da seção a cada scroll (requestAnimationFrame). Funciona mesmo
+     se qualquer CDN externo falhar. */
+  function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(p, a, b){ return clamp01((p - a) / (b - a)); }
+  function easeIO(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
+  function lerp(a, b, t){ return a + (b - a) * t; }
+  /* progresso 0..1 de uma seção alta com cena sticky */
+  function sectionProgress(el){
+    var total = el.offsetHeight - window.innerHeight;
+    if (total <= 0) return 0;
+    return clamp01(-el.getBoundingClientRect().top / total);
+  }
+  function $(id){ return document.getElementById(id); }
 
-  if (!hasGsap || reduced) {
-    /* sem animação: janela já aberta, tudo visível */
-    document.getElementById("heroCurtain").style.height = "12%";
-    document.getElementById("heroBadge").style.display = "none";
-    document.getElementById("heroRays").style.opacity = "0.7";
-    document.getElementById("motorCurtain").style.height = "16%";
-    document.getElementById("motorPct").textContent = "100% aberta";
-    document.querySelectorAll(".reveal,.step").forEach(function(el){ el.style.opacity = "1"; });
-    document.getElementById("processFill").style.transform = "scaleX(1)";
-    var showcaseStatic = document.getElementById("experiencia");
-    showcaseStatic.classList.add("is-static");
-    document.getElementById("showPct").textContent = "100%";
-    document.getElementById("showRays").style.opacity = "0.8";
-    document.getElementById("showHint").style.display = "none";
-    activateStepsFallback();
-    return;
+  /* ----- HERO: a persiana enrola conforme rola ----- */
+  var hero = $("hero"), heroCurtain = $("heroCurtain"), heroRoll = $("heroRoll"),
+      heroRays = $("heroRays"), heroBadge = $("heroBadge"), heroOpenMsg = $("heroOpenMsg"),
+      sunDisc = $("sunDisc"), clouds = $("clouds");
+  function renderHero(p){
+    var open = easeIO(seg(p, 0.04, 0.82));
+    heroCurtain.style.height = lerp(100, 11, open) + "%";
+    heroRoll.style.transform = "scaleY(" + lerp(1, 1.45, open) + ")";
+    heroRays.style.opacity = 0.85 * seg(p, 0.35, 0.9);
+    var badge = 1 - seg(p, 0, 0.16);
+    heroBadge.style.opacity = badge;
+    heroBadge.style.transform = "translateX(-50%) translateY(" + (14 * (1 - badge)) + "px)";
+    heroBadge.style.visibility = badge <= 0 ? "hidden" : "visible";
+    var msg = easeOut(seg(p, 0.8, 0.94));
+    heroOpenMsg.style.opacity = msg;
+    heroOpenMsg.style.transform = "translateX(-50%) translateY(" + (16 * (1 - msg)) + "px)";
+    sunDisc.style.transform = "scale(" + lerp(0.7, 1.12, easeOut(seg(p, 0.04, 0.9))) + ")";
+    sunDisc.style.transformOrigin = "590px 150px";
+    clouds.style.transform = "translateX(" + (46 * seg(p, 0.04, 0.95)) + "px)";
   }
 
-  gsap.registerPlugin(ScrollTrigger);
-
-  /* corda de progresso */
-  gsap.to("#cordHandle", {
-    top: function(){ return (window.innerHeight - 40) + "px"; },
-    ease: "none",
-    scrollTrigger: { start: 0, end: "max", scrub: 0.3 }
-  });
-
-  /* HERO: a persiana enrola conforme rola */
-  var heroTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: "#hero", start: "top top", end: "+=130%",
-      scrub: 0.6, pin: true, anticipatePin: 1
-    }
-  });
-  heroTl
-    .to("#heroBadge", { autoAlpha: 0, y: 14, duration: 0.18, ease: "power1.out" }, 0)
-    .to("#heroCurtain", { height: "11%", duration: 1, ease: "power1.inOut" }, 0.05)
-    .to("#heroRoll", { scaleY: 1.45, duration: 1, ease: "power1.inOut" }, 0.05)
-    .to("#heroRays", { opacity: 0.85, duration: 0.7, ease: "power1.out" }, 0.35)
-    .fromTo("#sunDisc", { scale: 0.7, transformOrigin: "590px 150px" },
-      { scale: 1.12, duration: 1, ease: "power1.out" }, 0.05)
-    .to("#clouds", { x: 46, duration: 1, ease: "none" }, 0.05)
-    .to("#heroOpenMsg", { autoAlpha: 1, y: 0, duration: 0.25, ease: "back.out(1.6)" }, 0.82)
-    .to({}, { duration: 0.18 });
-
-  /* SHOWCASE PINADO: persiana motorizada abre lâmina por lâmina no scroll */
-  (function(){
-    var showcase = document.getElementById("experiencia");
-    var slatsBox = document.getElementById("showSlats");
-    var SLATS = 14;
-    for (var i = 0; i < SLATS; i++) {
-      var slat = document.createElement("div");
-      slat.className = "show-slat";
-      slatsBox.appendChild(slat);
-    }
-    showcase.classList.add("js-anim");
-
-    var panels = gsap.utils.toArray("#showPanels .show-panel");
-    var words = gsap.utils.toArray(".show-title .word");
-    var showPct = document.getElementById("showPct");
-
-    gsap.set(words.slice(1), { yPercent: 115 });
-    gsap.set(panels.slice(1), { autoAlpha: 0, y: 34 });
-    gsap.set(panels[0], { autoAlpha: 1, y: 0 });
-    gsap.set("#showMotor", { scale: 0.8, y: -14, rotate: -1.6, transformOrigin: "50% 50%" });
-    gsap.set(["#chipA", "#chipB"], { autoAlpha: 0, y: 18, scale: 0.92 });
-    gsap.set("#showCta", { autoAlpha: 0, y: 18, pointerEvents: "none" });
-    gsap.set("#showSun", { scale: 0.72, transformOrigin: "598px 148px" });
-
-    var showTl = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: {
-        trigger: "#showcasePin",
-        start: "top top",
-        end: function(){
-          return "+=" + Math.round(window.innerHeight * (window.innerWidth < 900 ? 1.6 : 1.95));
-        },
-        scrub: 0.65,
-        pin: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: function(self){
-          showPct.textContent = Math.round(self.progress * 100) + "%";
-        }
-      }
+  /* ----- SHOWCASE: persiana motorizada abre lâmina por lâmina ----- */
+  var showcase = $("experiencia"), slatsBox = $("showSlats"), SLATS = 14, slats = [];
+  for (var si = 0; si < SLATS; si++) {
+    var slatEl = document.createElement("div");
+    slatEl.className = "show-slat";
+    slatsBox.appendChild(slatEl);
+    slats.push(slatEl);
+  }
+  showcase.classList.add("js-anim");
+  var panels = Array.prototype.slice.call(document.querySelectorAll("#showPanels .show-panel"));
+  var words = Array.prototype.slice.call(document.querySelectorAll(".show-title .word"));
+  var showPct = $("showPct"), showFill = $("showFill"), showSoleira = $("showSoleira"),
+      showMotor = $("showMotor"), motorCap = $("motorCap"), showGlow = $("showGlow"),
+      showHint = $("showHint"), showSun = $("showSun"), showClouds = $("showClouds"),
+      showRays = $("showRays"), chipA = $("chipA"), chipB = $("chipB"), showCta = $("showCta");
+  var panelWindows = [[0, 0.27], [0.3, 0.53], [0.56, 0.79], [0.82, 1.01]];
+  function chip(el, t){
+    var e = easeOut(t);
+    el.style.opacity = e;
+    el.style.transform = "translateY(" + (18 * (1 - e)) + "px) scale(" + lerp(0.92, 1, e) + ")";
+    el.style.visibility = e <= 0 ? "hidden" : "visible";
+  }
+  function renderShowcase(p){
+    /* título linha a linha */
+    words[1].style.transform = "translateY(" + (115 * (1 - easeOut(seg(p, 0.01, 0.15)))) + "%)";
+    words[2].style.transform = "translateY(" + (115 * (1 - easeOut(seg(p, 0.08, 0.22)))) + "%)";
+    /* motor: zoom + giro */
+    var mScale = p < 0.84 ? lerp(0.8, 1.045, easeOut(seg(p, 0, 0.3)))
+                          : lerp(1.045, 1, easeOut(seg(p, 0.84, 1)));
+    showMotor.style.transform = "translateY(" + (-14 * (1 - easeOut(seg(p, 0, 0.3)))) + "px) rotate(" +
+      (-1.6 * (1 - easeOut(seg(p, 0, 0.3)))) + "deg) scale(" + mScale + ")";
+    var spin = seg(p, 0.06, 0.88);
+    motorCap.style.transform = "rotate(" + (540 * spin) + "deg)";
+    showMotor.style.backgroundPosition = (264 * spin) + "px 0, " + (264 * spin) + "px 0";
+    showGlow.style.opacity = lerp(0.25, 1, seg(p, 0.05, 0.9));
+    showGlow.style.transform = "scale(" + lerp(1, 1.18, seg(p, 0.05, 0.9)) + ")";
+    var hint = 1 - seg(p, 0.08, 0.2);
+    showHint.style.opacity = hint;
+    showHint.style.visibility = hint <= 0 ? "hidden" : "visible";
+    /* textos em sequência */
+    panels.forEach(function(panel, i){
+      var w = panelWindows[i];
+      var fadeIn = i === 0 ? 1 : seg(p, w[0] - 0.02, w[0] + 0.05);
+      var fadeOut = i === panels.length - 1 ? 0 : seg(p, w[1] - 0.05, w[1] + 0.01);
+      var o = fadeIn * (1 - fadeOut);
+      panel.style.opacity = o;
+      panel.style.transform = "translateY(" + (34 * (1 - fadeIn) - 30 * fadeOut) + "px)";
+      panel.style.visibility = o <= 0 ? "hidden" : "visible";
     });
+    /* lâminas de baixo para cima */
+    for (var i = 0; i < SLATS; i++) {
+      var start = 0.12 + (SLATS - 1 - i) * 0.026;
+      var t = easeIO(seg(p, start, start + 0.38));
+      slats[i].style.transform = "translateY(" + (-8 * t) + "px) rotateX(" + (-88 * t) + "deg) scaleY(" + lerp(1, 0.06, t) + ")";
+      slats[i].style.opacity = 1 - seg(t, 0.75, 1);
+    }
+    /* soleira sobe junto */
+    var glass = document.querySelector(".show-glass");
+    var soleiraT = easeIO(seg(p, 0.12, 0.8));
+    showSoleira.style.transform = "translateY(" + (-(glass.clientHeight - 108) * soleiraT) + "px)";
+    /* vista acende */
+    showSun.style.transform = "scale(" + lerp(0.72, 1.14, easeOut(seg(p, 0.35, 0.95))) + ")";
+    showSun.style.transformOrigin = "598px 148px";
+    showClouds.style.transform = "translateX(" + (52 * seg(p, 0.15, 0.9)) + "px)";
+    showRays.style.opacity = 0.9 * seg(p, 0.48, 0.93);
+    chip(chipA, seg(p, 0.58, 0.7));
+    chip(chipB, seg(p, 0.8, 0.92));
+    /* CTA sempre visível e clicável; só ganha destaque no fim da abertura */
+    var cta = easeOut(seg(p, 0.86, 0.98));
+    showCta.style.transform = "scale(" + lerp(1, 1.05, cta) + ")";
+    /* percentual + barra */
+    showPct.textContent = Math.round(p * 100) + "%";
+    showFill.style.width = (p * 100) + "%";
+  }
 
-    showTl
-      /* título entra linha a linha + motor ganha destaque com zoom */
-      .to(words.slice(1), { yPercent: 0, duration: 0.2, stagger: 0.07, ease: "power3.out" }, 0)
-      .to("#showMotor", { scale: 1.045, y: 0, rotate: 0, duration: 0.3, ease: "power2.out" }, 0)
-      .to("#motorCap", { rotation: 540, duration: 0.82, ease: "none" }, 0.06)
-      .to("#showMotor", { backgroundPosition: "264px 0, 264px 0", duration: 0.82 }, 0.06)
-      .to("#showGlow", { opacity: 1, scale: 1.18, duration: 0.85, ease: "power1.out" }, 0.05)
-      .to("#showHint", { autoAlpha: 0, y: 10, duration: 0.12 }, 0.1)
+  /* ----- corda de progresso + motores + processo (scrub) ----- */
+  var cordHandle = $("cordHandle"), motorCurtain = $("motorCurtain"),
+      motorPct = $("motorPct"), motorTube = $("motorTube"),
+      motorSteps = $("motorSteps"), processFill = $("processFill"),
+      processBox = document.querySelector(".process");
+  function scrubProgress(el, startFrac, endFrac){
+    var r = el.getBoundingClientRect(), vh = window.innerHeight;
+    return clamp01((vh * startFrac - r.top) / (r.height + vh * (startFrac - endFrac)));
+  }
+  function renderScrollFx(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pageP = max > 0 ? clamp01(window.scrollY / max) : 0;
+    cordHandle.style.top = (6 + pageP * (window.innerHeight - 46)) + "px";
+    var mp = scrubProgress(motorSteps, 0.72, 0.55);
+    motorCurtain.style.height = lerp(88, 13, mp) + "%";
+    motorPct.textContent = Math.round(12 + mp * 88) + "% aberta";
+    motorTube.style.backgroundPosition = (240 * mp) + "px 0, " + (240 * mp) + "px 0";
+    processFill.style.transform = "scaleX(" + scrubProgress(processBox, 0.78, 0.45) + ")";
+  }
 
-      /* textos em sequência, sincronizados com o progresso */
-      .to(panels[0], { autoAlpha: 0, y: -30, duration: 0.09, ease: "power2.in" }, 0.24)
-      .to(panels[1], { autoAlpha: 1, y: 0, duration: 0.11, ease: "power2.out" }, 0.3)
-      .to(panels[1], { autoAlpha: 0, y: -30, duration: 0.09, ease: "power2.in" }, 0.5)
-      .to(panels[2], { autoAlpha: 1, y: 0, duration: 0.11, ease: "power2.out" }, 0.56)
-      .to(panels[2], { autoAlpha: 0, y: -30, duration: 0.09, ease: "power2.in" }, 0.76)
-      .to(panels[3], { autoAlpha: 1, y: 0, duration: 0.11, ease: "power2.out" }, 0.82)
+  var ticking = false;
+  function renderAll(){
+    ticking = false;
+    renderHero(sectionProgress(hero));
+    renderShowcase(sectionProgress(showcase));
+    renderScrollFx();
+  }
+  function requestRender(){
+    if (!ticking) { ticking = true; requestAnimationFrame(renderAll); }
+  }
+  window.addEventListener("scroll", requestRender, { passive: true });
+  window.addEventListener("resize", requestRender);
+  window.addEventListener("orientationchange", requestRender);
+  renderAll();
+  /* fontes/layout podem mudar alturas depois do load */
+  window.addEventListener("load", renderAll);
 
-      /* a persiana abre lâmina por lâmina, de baixo para cima */
-      .to(".show-slat", {
-          rotationX: -88, scaleY: 0.06, y: -8, autoAlpha: 0,
-          duration: 0.38, ease: "power1.inOut",
-          stagger: { each: 0.026, from: "end" }
-        }, 0.12)
-      .to("#showSoleira", {
-          y: function(){
-            var glass = document.querySelector(".show-glass");
-            return -(glass.clientHeight - 108);
-          },
-          duration: 0.68, ease: "power1.inOut"
-        }, 0.12)
+  /* ----- revelações gerais (secundário: respeita reduced-motion) ----- */
+  if (!reduced && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-anim");
+    var revealIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); revealIO.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    document.querySelectorAll(".reveal").forEach(function(el){ revealIO.observe(el); });
+  }
 
-      /* a vista acende: sol cresce, nuvens andam, raios entram */
-      .to("#showSun", { scale: 1.14, duration: 0.6, ease: "power1.out" }, 0.35)
-      .to("#showClouds", { x: 52, duration: 0.75 }, 0.15)
-      .to("#showRays", { opacity: 0.9, duration: 0.45, ease: "power1.out" }, 0.48)
-      .to("#chipA", { autoAlpha: 1, y: 0, scale: 1, duration: 0.12, ease: "back.out(1.7)" }, 0.58)
-      .to("#chipB", { autoAlpha: 1, y: 0, scale: 1, duration: 0.12, ease: "back.out(1.7)" }, 0.8)
-      .to("#showMotor", { scale: 1, duration: 0.18, ease: "power2.out" }, 0.84)
-      .to("#showCta", { autoAlpha: 1, y: 0, duration: 0.12, ease: "power2.out" }, 0.86)
-      .set("#showCta", { pointerEvents: "auto" }, 0.98)
-      .to("#showFill", { width: "100%", duration: 1 }, 0)
-      .to({}, { duration: 0.06 });
-  })();
-
-  /* revelações gerais: sobem como lâmina */
-  gsap.utils.toArray(".reveal").forEach(function(el){
-    gsap.fromTo(el,
-      { autoAlpha: 0, y: 44, clipPath: "inset(0 0 100% 0)" },
-      { autoAlpha: 1, y: 0, clipPath: "inset(0 0 0% 0)", duration: 0.9, ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 86%" } });
-  });
-
-  /* manutenção: acende a peça do passo ativo */
-  var diagram = document.getElementById("diagram"),
-      cap = document.getElementById("diagramCap");
+  /* ----- manutenção: acende a peça do passo ativo ----- */
+  var diagram = $("diagram"), cap = $("diagramCap");
   function setPart(part, label){
     diagram.classList.add("has-active");
     diagram.querySelectorAll(".part").forEach(function(g){
@@ -1253,60 +1280,38 @@
     });
     cap.textContent = label;
   }
-  document.querySelectorAll("#maintSteps .step").forEach(function(step){
-    ScrollTrigger.create({
-      trigger: step, start: "top 58%", end: "bottom 42%",
-      onToggle: function(self){
-        step.classList.toggle("active", self.isActive);
-        if (self.isActive) setPart(step.getAttribute("data-part"), step.getAttribute("data-cap"));
-      }
-    });
-  });
-
-  /* motores: persiana sobe com o scroll + tubo gira */
-  var motorPct = document.getElementById("motorPct");
-  gsap.to("#motorCurtain", {
-    height: "13%", ease: "none",
-    scrollTrigger: {
-      trigger: "#motorSteps", start: "top 72%", end: "bottom 55%", scrub: 0.5,
-      onUpdate: function(self){
-        motorPct.textContent = Math.round(12 + self.progress * 88) + "% aberta";
-      }
-    }
-  });
-  gsap.to("#motorTube", {
-    backgroundPosition: "240px 0, 240px 0", ease: "none",
-    scrollTrigger: { trigger: "#motorSteps", start: "top 72%", end: "bottom 55%", scrub: 0.5 }
-  });
-  document.querySelectorAll("#motorSteps .step").forEach(function(step){
-    ScrollTrigger.create({
-      trigger: step, start: "top 58%", end: "bottom 42%",
-      onToggle: function(self){ step.classList.toggle("active", self.isActive); }
-    });
-  });
-
-  /* linha do processo */
-  gsap.to("#processFill", {
-    scaleX: 1, ease: "none",
-    scrollTrigger: { trigger: ".process", start: "top 78%", end: "bottom 45%", scrub: 0.5 }
-  });
-
-  /* antes/depois: varredura automática ao entrar na tela */
-  ScrollTrigger.create({
-    trigger: "#baBox", start: "top 72%", once: true,
-    onEnter: function(){
-      var obj = { v: 50 };
-      gsap.to(obj, { v: 78, duration: 1.1, ease: "power2.inOut",
-        onUpdate: function(){ setBA(obj.v); },
-        onComplete: function(){
-          gsap.to(obj, { v: 50, duration: 0.9, ease: "power2.inOut",
-            onUpdate: function(){ setBA(obj.v); } });
-        } });
-    }
-  });
-
-  function activateStepsFallback(){
+  if ("IntersectionObserver" in window) {
+    var stepIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        en.target.classList.toggle("active", en.isIntersecting);
+        if (en.isIntersecting && en.target.hasAttribute("data-part")) {
+          setPart(en.target.getAttribute("data-part"), en.target.getAttribute("data-cap"));
+        }
+      });
+    }, { rootMargin: "-42% 0px -42% 0px" });
+    document.querySelectorAll("#maintSteps .step, #motorSteps .step").forEach(function(s){ stepIO.observe(s); });
+  } else {
     document.querySelectorAll(".step").forEach(function(s){ s.classList.add("active"); });
+  }
+
+  /* ----- antes/depois: varredura automática ao entrar na tela ----- */
+  if (!reduced && "IntersectionObserver" in window) {
+    var baIO = new IntersectionObserver(function(entries){
+      if (!entries[0].isIntersecting) return;
+      baIO.disconnect();
+      var obj = { v: 50 }, t0 = null;
+      function sweep(ts){
+        if (dragging) return;
+        if (!t0) t0 = ts;
+        var t = (ts - t0) / 2000;
+        if (t >= 1) { setBA(50); return; }
+        var v = t < 0.55 ? lerp(50, 78, easeIO(t / 0.55)) : lerp(78, 50, easeIO((t - 0.55) / 0.45));
+        setBA(v);
+        requestAnimationFrame(sweep);
+      }
+      requestAnimationFrame(sweep);
+    }, { rootMargin: "0px 0px -28% 0px" });
+    baIO.observe(baBox);
   }
 })();
 </script>
