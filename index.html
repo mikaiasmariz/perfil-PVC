@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#000000" />
 <meta name="description" content="Perfil PVC Esquadrias — manutenção de esquadrias de PVC e venda e instalação de motores de persianas em Brasília/DF e entorno." />
 <link rel="icon" href="data:," />
 <title>Perfil PVC Esquadrias — Manutenção e motores de persianas</title>
@@ -446,6 +447,156 @@
     html{scroll-behavior:auto}
     .marquee-track,.hero-badge .arrow{animation:none}
     .step{opacity:1}
+  }
+
+  /* ============================================================
+     PORTABILIDADE — iPhone · tablet · Mac/desktop
+     Camada responsiva: mesmos conteúdos, cores e animações,
+     adaptados a cada largura de tela.
+     ============================================================ */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+  body{-webkit-tap-highlight-color:rgba(0,74,173,.35)}
+  img,svg,video{max-width:100%}
+  h1,h2,h3,p,li,a{overflow-wrap:break-word}
+  .btn,.ctl,summary,.nav-links a{min-height:48px}
+  .btn{touch-action:manipulation}
+  .foot a{min-height:44px;display:inline-flex;align-items:center}
+  .foot-credit{flex:1 1 100%;border-top:1px solid var(--line);padding-top:1.1rem;margin-top:.4rem}
+  .foot-credit strong{color:var(--ink)}
+  .foot-credit a{color:var(--accent);font-weight:700}
+  .foot a[href^="mailto:"]{overflow-wrap:anywhere}
+  /* campos com 16px+: o iPhone não dá zoom ao focar o formulário */
+  .field input,.field select,.field textarea{font-size:16px;min-height:52px}
+  /* arrastar o antes/depois sem travar a rolagem vertical no celular */
+  .ba{touch-action:pan-y}
+  .ba-range{min-height:48px}
+  /* safe-area do iPhone (notch / barra inferior) */
+  nav{
+    padding-top:max(.7rem,env(safe-area-inset-top,0px));
+    padding-left:max(clamp(18px,4vw,44px),env(safe-area-inset-left,0px));
+    padding-right:max(clamp(18px,4vw,44px),env(safe-area-inset-right,0px));
+  }
+  #cord{right:max(14px,env(safe-area-inset-right,0px))}
+  footer{padding-bottom:max(54px,calc(env(safe-area-inset-bottom,0px) + 28px))}
+
+  /* ---------- Mac / desktop grande ---------- */
+  @media (min-width:1600px){
+    .wrap{max-width:1280px}
+    body{font-size:18px}
+  }
+
+  /* ---------- notebook / tablet deitado (até ~1180px) ---------- */
+  @media (max-width:1180px){
+    .nav-links{gap:1.05rem}
+    .nav-links a{font-size:.92rem}
+  }
+  /* menu enxuto antes de apertar: tablet em pé e celular */
+  @media (max-width:960px){
+    .nav-links a:not(.nav-cta){display:none}
+    nav{padding:.6rem 14px;gap:.6rem;
+      padding-top:max(.6rem,env(safe-area-inset-top,0px));
+      padding-left:max(14px,env(safe-area-inset-left,0px));
+      padding-right:max(14px,env(safe-area-inset-right,0px));}
+    .brand{gap:.55rem;min-width:0}
+    .brand .mark{width:34px;height:34px}
+    .brand .name{font-size:1rem}
+    .brand small{font-size:.64rem}
+    .nav-links a.nav-cta{padding:.55rem 1rem;font-size:.9rem;min-height:48px}
+  }
+
+  /* ---------- tablet em pé (~601–900px): cenas centradas, sem esticar ---------- */
+  @media (min-width:601px) and (max-width:900px){
+    .hero-copy{max-width:38rem;margin:0 auto;text-align:center}
+    .hero-copy .lead{margin:0 auto}
+    .hero-actions,.hero-note{justify-content:center}
+    .hero-note{text-align:left}
+    .window{width:min(100%,620px);margin:0 auto}
+    .show-copy{max-width:38rem;margin:0 auto;text-align:center}
+    .show-panel p,.show-progress{margin-left:auto;margin-right:auto}
+    .show-window{width:min(100%,500px)}
+    .story-visual{width:min(100%,560px);margin:0 auto}
+    .demo-room{max-width:620px;margin:0 auto;width:100%}
+    .ba{aspect-ratio:16/9}
+  }
+
+  /* ---------- celular e tablet estreito: visual preso não pode
+     ocupar a tela toda (diagrama/motor) ---------- */
+  @media (max-width:860px){
+    .story-visual{width:min(100%,520px);margin:0 auto}
+    .diagram-card svg{max-height:52svh}
+    .step{min-height:52svh}
+    .demo-controls .ctl{flex:1 1 auto;justify-content:center;text-align:center}
+  }
+
+  /* ---------- iPhone / celular (~até 600px) ---------- */
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding-left:max(18px,env(safe-area-inset-left,0px));
+          padding-right:max(18px,env(safe-area-inset-right,0px))}
+    section{padding:64px 0}
+    .sec-head h2{font-size:clamp(1.8rem,8vw,2.3rem)}
+    .sec-head p{font-size:1rem}
+    .hero-kicker{font-size:.68rem;letter-spacing:.1em}
+    .hero-actions{gap:.6rem}
+    .hero-actions .btn{flex:1 1 auto;padding:.8rem 1rem}
+    .hero-badge,.hero-open-msg{font-size:.82rem;padding:.5rem .9rem;max-width:94%}
+    .show-chip{font-size:.72rem;padding:.38rem .65rem}
+    .chip-b{max-width:78%}
+    .motor-meta{font-size:.86rem}
+    .demo-pct{font-size:2rem}
+    .ba-tag{font-size:.8rem;padding:.35rem .75rem}
+    .ba-handle i{width:52px;height:52px}
+    .quote-out .btn{display:flex;width:100%;margin-bottom:.6rem}
+    .copy-ok{display:block;margin:.2rem 0 0}
+    .foot{flex-direction:column;gap:1rem}
+    .foot-credit{width:100%}
+    summary{padding:1.05rem 0}
+    .symptom{padding:1.35rem 1.25rem}
+    .dark-sec,.quote{margin-left:6px;margin-right:6px}
+  }
+
+  /* ---------- iPhone pequeno (~320–390px) ---------- */
+  @media (max-width:390px){
+    .nav-links a.nav-cta{padding:.5rem .8rem;font-size:.85rem}
+    .hero-copy h1{font-size:clamp(1.85rem,9.5vw,2.2rem)}
+    .show-title{font-size:clamp(1.8rem,9vw,2.2rem)}
+    .show-window{width:min(100%,300px)}
+    .btn{font-size:.95rem}
+  }
+  @media (max-width:360px){.brand small{display:none}}
+
+  /* ---------- telas baixas (iPhone SE, celular deitado):
+     cenas sticky compactas, nada cortado ---------- */
+  @media (max-width:960px) and (max-height:760px){
+    .hero-sticky{padding:70px 0 10px}
+    .hero-grid{gap:10px}
+    .hero-copy h1{font-size:clamp(1.7rem,7.5vw,2.2rem);margin:.3rem 0 .45rem}
+    .hero-copy .lead{font-size:.95rem;line-height:1.45}
+    .hero-actions{margin-top:.7rem}
+    .hero-note{display:none}
+    .glass{aspect-ratio:16/8.2}
+    .showcase-pin{padding:64px 0 8px}
+    .show-grid{gap:8px}
+    .show-title{font-size:clamp(1.6rem,7vw,2.1rem);margin:.2rem 0 .35rem}
+    .show-panels{min-height:104px}
+    .show-panel p{font-size:.9rem}
+    .show-window{width:min(100%,270px)}
+    .show-progress{margin-top:.45rem}
+    .show-pct{font-size:1.25rem}
+  }
+  /* celular deitado: hero e showcase lado a lado de novo */
+  @media (max-height:520px) and (min-width:560px){
+    .hero-grid,.show-grid{grid-template-columns:1fr 1fr;gap:18px}
+    .hero-copy{text-align:left;margin:0}
+    .hero-copy .lead{font-size:.92rem}
+    .hero-actions{justify-content:flex-start}
+    .window{width:100%}
+    .glass{aspect-ratio:16/10}
+    .show-copy{text-align:left;margin:0}
+    .show-panel p,.show-progress{margin-left:0}
+    .show-window{width:min(100%,340px)}
+    .show-panels{min-height:96px}
+    .nav-links a:not(.nav-cta){display:none}
   }
 </style>
 </head>
@@ -980,6 +1131,11 @@
       <a href="mailto:perfilpvcesquadrias@gmail.com">perfilpvcesquadrias@gmail.com</a></p>
       <p style="margin-top:.6rem">Brasília/DF e entorno<br />Consulte sua região no orçamento.</p>
     </div>
+    <div class="foot-credit">
+      <p>Site desenvolvido por <strong>Mikaías</strong> ·
+        <a href="https://www.instagram.com/mikaiasmariz" target="_blank" rel="noopener">@mikaiasmariz no Instagram</a>
+      </p>
+    </div>
   </div>
 </footer>
 
@@ -1259,6 +1415,8 @@
   renderAll();
   /* fontes/layout podem mudar alturas depois do load */
   window.addEventListener("load", renderAll);
+  /* iPhone/iPad: voltar pelo histórico (bfcache) recalcula as cenas */
+  window.addEventListener("pageshow", renderAll);
 
   /* ----- revelações gerais (secundário: respeita reduced-motion) ----- */
   if (!reduced && "IntersectionObserver" in window) {
