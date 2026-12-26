@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mikaiasmariz.github.io/perfil-PVC/sitemap.xml
